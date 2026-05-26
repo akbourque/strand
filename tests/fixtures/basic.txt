@@ -1,0 +1,5 @@
+Hello, Strand!
+This is a standard multi-line text file.
+
+It has empty lines.
+And it has some standard punctuation.

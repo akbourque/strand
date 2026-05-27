@@ -3,7 +3,7 @@
 pub mod types;
 pub mod node;
 pub mod arena;
-pub mod text_pool;
+pub mod bump_allocator;
 pub mod rope; 
 pub mod array_vec;
 pub mod command;
@@ -14,8 +14,8 @@ pub mod keymap;
 pub use types::{NodeId, TextId};
 pub use node::{BTreeNode, MAX_CHILDREN};
 pub use arena::Arena;
-pub use text_pool::TextPool;
 pub use rope::BTreeRope;
 pub use array_vec::ArrayVec;
 pub use command::{Command, Mode};
 pub use editor::Editor;
+pub use bump_allocator::BumpAllocator;

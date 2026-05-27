@@ -6,6 +6,7 @@ pub enum Mode {
     Insert,
     Command,
     Visual,
+    Search,
 }
 
 /// Abstract user intentions. Any frontend (Crossterm, GDI, GTK, web) 
@@ -25,6 +26,13 @@ pub enum Command {
     MoveRight,
     MoveToLineStart,
     MoveToLineEnd,
+    MoveToBufferStart,
+    MoveToBufferEnd,
+
+    // --- Semantic Navigation ---
+    MoveWordForward,  // w
+    MoveWordBackward, // b
+    MoveWordEnd,      // e
 
     // --- History ---
     Undo,
@@ -38,10 +46,27 @@ pub enum Command {
     // --- Registers and Clipboard ---
     Yank,
     Paste,
+    ToggleCase,
+    ShiftRight,
+    ShiftLeft,
 
     // --- Modal State & Command Bar ---
     SwitchMode(Mode),
     AppendCommand(char),
     BackspaceCommand,
     ExecuteCommand,
+    OpenLineAbove,
+    OpenLineBelow,
+    JoinLines,
+    InsertNewLine,
+
+    // --- 'gg' primer ---
+    PrepareJumpG,
+
+    // --- Search Bar ---
+    AppendSearch(char),
+    BackspaceSearch,
+    ExecuteSearch,
+    FindNext,
+    FindPrevious,
 }

@@ -12,10 +12,10 @@ pub struct BTreeNode {
     /// Tracks newlines per branch
     pub line_counts: ArrayVec<usize, CAPACITY>, 
 
-    /// Inline array of pointers to other Arena nodes
+    /// Inline array of Id's to other Arena nodes
     pub children: ArrayVec<NodeId, CAPACITY>, 
     
-    /// Inline array of pointers to the TextPool
+    /// Inline array of Id's to the TextPool
     pub text_blocks: ArrayVec<TextId, CAPACITY>,  
 
     /// Is this node a leaf?
